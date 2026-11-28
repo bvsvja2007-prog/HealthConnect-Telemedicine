@@ -1,0 +1,253 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>HealthConnect | Telemedicine</title>
+
+<style>
+
+:root{--ink:#142d3b;--muted:#617985;--teal:#087f8c;--teal2:#0aa6a6;--mint:#e8f7f4;--bg:#f5f9fb;--white:#fff;--line:#e3edf0;--red:#b42318;--shadow:0 14px 38px rgba(25,73,89,.09)}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1180px)/2));gap:20px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));display:grid;place-items:center;color:white;font-size:23px;font-weight:700}.brand span small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.6px;margin-top:-4px}.nav{display:flex;align-items:center;gap:10px}.btn{padding:11px 17px;border-radius:11px;font-weight:700;transition:.15s}.btn.primary{background:var(--teal);color:white;box-shadow:0 7px 18px #087f8c22}.btn.primary:hover{background:#066a75;transform:translateY(-1px)}.btn.light{background:var(--mint);color:var(--teal)}.btn.ghost{background:transparent;color:var(--muted)}.btn.danger{background:#fff0ee;color:var(--red)}.wrap{max-width:1180px;margin:auto;padding:34px 24px 60px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:34px 0 48px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.7px}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.06;letter-spacing:-2.5px;margin:20px 0 18px}.hero h1 em{font-style:normal;color:var(--teal)}.hero p{font-size:17px;color:var(--muted);max-width:520px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{background:linear-gradient(145deg,#e2f6f3,#dceef7);border-radius:28px;padding:28px;min-height:330px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.medical-card{background:white;border-radius:22px;padding:24px;width:min(100%,340px);box-shadow:var(--shadow);position:relative;z-index:1}.doctor-avatar{width:62px;height:62px;border-radius:20px;background:#d8f1ec;display:grid;place-items:center;font-size:30px}.doctor-row{display:flex;align-items:center;gap:14px}.doctor-row h3{margin:0;font-size:17px}.doctor-row p{margin:3px 0;font-size:13px}.status{color:#17845c;background:#e7f7ee;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}.mini-line{height:10px;background:#eef4f6;border-radius:10px;margin:17px 0}.mini-line.short{width:55%}.appointment-mini{display:flex;justify-content:space-between;align-items:center;background:#f5fafb;border-radius:12px;padding:12px;font-size:12px;font-weight:700}.circle{position:absolute;border:1px solid #fff9;border-radius:50%;width:240px;height:240px;right:-55px;top:-50px}.circle.two{width:330px;height:330px;right:auto;left:-150px;top:auto;bottom:-200px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}.feature{background:white;border:1px solid var(--line);border-radius:17px;padding:22px}.feature-icon{width:43px;height:43px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}.feature h3{margin:13px 0 5px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:13px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:24px 0}.section-title h2{font-size:28px;letter-spacing:-.8px;margin:0}.section-title p{margin:5px 0 0;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 24px #20475a05}.auth-layout{max-width:980px;margin:28px auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}.auth-side{background:linear-gradient(145deg,#087f8c,#075b6b);color:white;border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:470px}.auth-side h2{font-size:32px;line-height:1.1;letter-spacing:-1px}.auth-side p{color:#d8f0f2}.auth-side .big-icon{font-size:90px;text-align:center;opacity:.95}.form-card{padding:32px}.form-card h2{margin:0 0 7px;font-size:27px}.form-card>p{color:var(--muted);margin:0 0 22px}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-weight:700;font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid #dbe7eb;border-radius:10px;padding:12px 13px;background:#fbfdfe;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087f8c15}.field textarea{min-height:80px;resize:vertical}.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}.message{padding:12px 14px;border-radius:10px;margin:14px 0;font-size:13px;display:none}.message.show{display:block}.message.error{background:#fff0ee;color:var(--red)}.message.success{background:#e7f7ee;color:#166a49}.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.dashboard-head h1{margin:0;font-size:32px;letter-spacing:-1px}.dashboard-head p{color:var(--muted);margin:5px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}.stat .num{font-size:30px;font-weight:800;letter-spacing:-1px}.stat .label{font-size:13px;color:var(--muted);font-weight:600}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.tab{padding:10px 15px;border-radius:10px;background:transparent;color:var(--muted);font-weight:800}.tab.active{background:var(--teal);color:white}.doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.doctor-card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;display:flex;flex-direction:column;gap:12px}.doctor-card .doctor-row{align-items:flex-start}.doctor-card .doctor-avatar{flex-shrink:0}.doctor-card h3{margin:0;font-size:17px}.doctor-card p{margin:3px 0;color:var(--muted);font-size:13px}.doctor-card .fee{font-weight:800;font-size:19px}.doctor-card .btn{width:100%;margin-top:auto}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:600px;background:white}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7fbfc;color:#59717c;font-size:11px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}.badge{display:inline-block;padding:5px 9px;border-radius:99px;background:#e7f7ee;color:#166a49;font-size:11px;font-weight:800}.empty{text-align:center;padding:35px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.prescription{border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}.prescription h3{margin:0 0 8px}.prescription p{margin:5px 0;color:var(--muted);white-space:pre-wrap}.footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.search{max-width:320px}.toast{position:fixed;right:22px;bottom:22px;background:#163744;color:white;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:20;display:none;max-width:340px}.toast.show{display:block}.loading{opacity:.65;pointer-events:none}
+
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:280px}.features,.doctor-grid{grid-template-columns:1fr 1fr}.auth-layout{grid-template-columns:1fr}.auth-side{min-height:250px}.auth-side .big-icon{font-size:50px}.stats{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}}
+
+@media(max-width:560px){.topbar{padding:0 15px;height:64px}.brand{font-size:18px}.nav{gap:3px}.nav .btn{padding:9px 11px;font-size:12px}.wrap{padding:22px 15px 40px}.hero{padding:20px 0 30px}.hero h1{letter-spacing:-1.5px}.features,.doctor-grid,.stats{grid-template-columns:1fr}.section-title{align-items:start;flex-direction:column}.form-card,.auth-side{padding:23px}.dashboard-head h1{font-size:27px}}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<a class="brand" href="#" onclick="showHome();return false"><span class="logo">✚</span><span>HealthConnect<small>CARE, CONNECTED</small></span></a>
+
+<nav class="nav" id="nav"></nav>
+
+</header>
+
+<main id="app" class="wrap"></main>
+
+<footer class="footer">HealthConnect • Multi-Vendor Telemedicine & Virtual Consultation Engine<br>Academic demonstration application. Not for emergency medical care.</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+
+const API = ""; // same-origin: served by API Gateway on port 8080
+
+const state = {token:localStorage.getItem("hc_token")||"", email:localStorage.getItem("hc_email")||"", patient:null, practitioners:[], appointments:[], prescriptions:[], tab:"overview"};
+
+let doctorSession = null;
+const app=document.getElementById("app"), nav=document.getElementById("nav");
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500);}
+
+function setNav(){
+ if(doctorSession){nav.innerHTML=`<button class="btn ghost" onclick="showDoctorDashboard()">Dashboard</button><button class="btn light" onclick="doctorLogout()">Sign out</button>`;return;}
+ nav.innerHTML=state.token?`<button class="btn ghost" onclick="showDashboard()">Dashboard</button><button class="btn light" onclick="logout()">Sign out</button>`:`<button class="btn ghost" onclick="showLogin()">Patient Login</button><button class="btn light" onclick="showDoctorLogin()">Doctor Login</button><button class="btn primary" onclick="showRegister()">Get started</button>`;
+}
+
+async function api(path, options={}) {
+
+ const headers={"Content-Type":"application/json",...(options.headers||{})};
+
+ if(state.token) headers.Authorization="Bearer "+state.token;
+
+ const res=await fetch(API+path,{...options,headers});
+
+ const txt=await res.text(); let data=null; try{data=txt?JSON.parse(txt):null}catch{data=txt;}
+
+ if(!res.ok){let msg=(data&&data.error)||((typeof data==="string"&&data)||`Request failed (${res.status})`);throw new Error(msg);}
+
+ return data;
+
+}
+
+function message(el,msg,type="error"){el.className="message show "+type;el.textContent=msg;}
+
+function hideMessage(el){el.className="message";}
+
+function showHome(){
+ if(doctorSession){showDoctorDashboard();return;}
+
+ setNav();
+
+ app.innerHTML=`<section class="hero"><div><span class="eyebrow">✦ YOUR HEALTH, YOUR WAY</span><h1>Better care.<br><em>Closer to you.</em></h1><p>Connect with trusted healthcare professionals, book consultations, and keep your care journey organized in one simple place.</p><div class="hero-actions"><button class="btn primary" onclick="state.token?showDashboard():showRegister()">Book a consultation →</button><button class="btn light" onclick="state.token?loadDoctors():showLogin()">Explore doctors</button></div><p style="font-size:12px;margin-top:20px">Secure sign-in • Easy appointment management • Digital prescriptions</p></div><div class="hero-art"><div class="circle"></div><div class="circle two"></div><div class="medical-card"><div class="doctor-row"><div class="doctor-avatar">👩‍⚕️</div><div><h3>Care that fits your life</h3><p>Virtual & in-person care</p></div><span class="status">● Available</span></div><div class="mini-line"></div><div class="mini-line short"></div><div class="appointment-mini"><span>📅 Appointment support</span><span style="color:var(--teal)">Ready</span></div><div class="mini-line"></div><div class="appointment-mini"><span>📋 Digital prescriptions</span><span style="color:var(--teal)">Connected</span></div></div></div></section><section class="features"><div class="feature"><div class="feature-icon">🩺</div><h3>Find a practitioner</h3><p>Browse practitioners by name and specialty.</p></div><div class="feature"><div class="feature-icon">📅</div><h3>Book appointments</h3><p>Choose a practitioner and request a convenient time.</p></div><div class="feature"><div class="feature-icon">📄</div><h3>Care records</h3><p>View appointment details and available prescriptions.</p></div></section><section class="section-title"><div><h2>Simple care, all in one place</h2><p>Sign in to access your personal care dashboard.</p></div></section>`;
+
+}
+
+function authShell(sideTitle,sideText,form){app.innerHTML=`<div class="auth-layout"><aside class="auth-side"><div><span class="eyebrow" style="background:#ffffff20;color:white">HEALTHCONNECT</span><h2>${sideTitle}</h2><p>${sideText}</p></div><div class="big-icon">⚕</div><small>Care, connected.</small></aside><section class="panel form-card">${form}</section></div>`;}
+
+function showLogin(){setNav();authShell("Welcome back.","Your care journey is easier when everything is connected.",`<h2>Sign in</h2><p>Enter your account details to continue.</p><div id="authmsg" class="message"></div><form onsubmit="login(event)"><div class="field"><label>Email address</label><input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></div><div class="form-actions"><button class="btn primary" type="submit">Sign in</button><button type="button" class="btn ghost" onclick="showRegister()">Create account</button></div></form>`);}
+
+function showRegister(){setNav();authShell("Start with better access to care.","Create your patient account to discover practitioners and manage appointments.",`<h2>Create account</h2><p>It only takes a moment to get started.</p><div id="authmsg" class="message"></div><form onsubmit="register(event)"><div class="field"><label>Full name</label><input name="name" required maxlength="120" placeholder="Your full name"></div><div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="6" placeholder="At least 6 characters"></div><div class="field"><label>Medical history summary (optional)</label><textarea name="medicalHistorySummary" placeholder="Any relevant history you choose to share"></textarea></div><div class="form-actions"><button class="btn primary" type="submit">Create account</button><button type="button" class="btn ghost" onclick="showLogin()">I already have an account</button></div></form>`);}
+
+async function register(e){e.preventDefault();const f=new FormData(e.target),body=Object.fromEntries(f.entries());const m=document.getElementById("authmsg");hideMessage(m);try{await api("/auth/register",{method:"POST",body:JSON.stringify(body)});message(m,"Account created successfully. Please sign in.","success");setTimeout(showLogin,1000);}catch(err){message(m,err.message);}}
+
+async function login(e){e.preventDefault();const f=new FormData(e.target),body=Object.fromEntries(f.entries()),m=document.getElementById("authmsg");hideMessage(m);try{const data=await api("/auth/login",{method:"POST",body:JSON.stringify(body)});state.token=data.token;state.email=body.email;localStorage.setItem("hc_token",state.token);localStorage.setItem("hc_email",state.email);await loadDashboardData();setNav();showDashboard();}catch(err){message(m,err.message);}}
+
+function logout(){state.token="";state.email="";state.patient=null;state.appointments=[];state.prescriptions=[];localStorage.removeItem("hc_token");localStorage.removeItem("hc_email");setNav();showHome();toast("You have signed out.");}
+
+async function loadDashboardData(){const [patients,doctors,appointments,prescriptions]=await Promise.all([api("/patients"),api("/practitioners"),api("/appointments"),api("/prescriptions")]);state.patient=(patients||[]).find(p=>(p.email||"").toLowerCase()===state.email.toLowerCase())||null;state.practitioners=doctors||[];state.appointments=(appointments||[]).filter(a=>state.patient&&Number(a.patientId)===Number(state.patient.patientId));const appointmentIds=new Set(state.appointments.map(a=>Number(a.appointmentId)));state.prescriptions=(prescriptions||[]).filter(p=>appointmentIds.has(Number(p.appointmentId)));}
+
+async function showDashboard(){if(!state.token){showLogin();return;}setNav();app.innerHTML=`<div class="empty">Loading your dashboard…</div>`;try{await loadDashboardData();renderDashboard();}catch(err){app.innerHTML=`<div class="panel empty"><strong>Could not load your dashboard</strong>${esc(err.message)}<p><button class="btn primary" onclick="showDashboard()">Try again</button></p></div>`;}}
+
+function renderDashboard(){setNav();const p=state.patient;app.innerHTML=`<div class="dashboard-head"><div><span class="eyebrow">PATIENT DASHBOARD</span><h1>Hello${p?.name?" "+esc(p.name.split(" ")[0]):""}, welcome back</h1><p>Manage your appointments and care information.</p></div><button class="btn primary" onclick="loadDoctors()">＋ Book appointment</button></div><div class="stats"><div class="stat"><div class="num">${state.appointments.length}</div><div class="label">Your appointments</div></div><div class="stat"><div class="num">${state.prescriptions.length}</div><div class="label">Prescriptions</div></div><div class="stat"><div class="num">${state.practitioners.length}</div><div class="label">Practitioners</div></div></div><div class="tabs"><button class="tab ${state.tab==="overview"?"active":""}" onclick="switchTab('overview')">Overview</button><button class="tab ${state.tab==="doctors"?"active":""}" onclick="loadDoctors()">Find practitioners</button><button class="tab ${state.tab==="appointments"?"active":""}" onclick="switchTab('appointments')">My appointments</button><button class="tab ${state.tab==="prescriptions"?"active":""}" onclick="switchTab('prescriptions')">Prescriptions</button></div><div id="dashcontent"></div>`;renderTab();}
+
+function switchTab(tab){state.tab=tab;renderDashboard();}
+
+function renderTab(){const c=document.getElementById("dashcontent");if(!c)return;if(state.tab==="doctors"){renderDoctors(c);return;}if(state.tab==="appointments"){renderAppointments(c);return;}if(state.tab==="prescriptions"){renderPrescriptions(c);return;}c.innerHTML=`<div class="two-col"><section class="panel"><div class="section-title"><div><h2>Upcoming care</h2><p>Your latest appointment requests</p></div><button class="btn light" onclick="switchTab('appointments')">View all</button></div>${state.appointments.length?state.appointments.slice().sort((a,b)=>(a.appointmentTime||"").localeCompare(b.appointmentTime||"")).slice(0,3).map(appointmentCard).join(""):`<div class="empty"><strong>No appointments yet</strong>Book a practitioner to get started.</div>`}</section><section class="panel"><div class="section-title"><div><h2>Recent prescriptions</h2><p>Medication details and instructions</p></div><button class="btn light" onclick="switchTab('prescriptions')">View all</button></div>${state.prescriptions.length?state.prescriptions.slice(0,3).map(prescriptionCard).join(""):`<div class="empty"><strong>No prescriptions yet</strong>Prescriptions will appear here after they are issued.</div>`}</section></div>`;}
+
+function appointmentCard(a){const doc=state.practitioners.find(d=>Number(d.practitionerId)===Number(a.practitionerId));return `<div class="prescription"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${esc(doc?.name||"Practitioner #"+a.practitionerId)}</h3><span class="badge">${esc(a.appointmentStatus||"Requested")}</span></div><p>📅 ${esc(formatDate(a.appointmentTime))}</p><p>Specialty: ${esc(doc?.specialization||"—")}</p></div>`;}
+
+function renderAppointments(c){
+    c.innerHTML=`<section class="panel">
+    <h2>My appointments</h2>
+    <button class="btn primary" onclick="loadDoctors()">Book appointment</button>
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr>
+    <th>Practitioner</th>
+    <th>Date & Time</th>
+    <th>Status</th>
+    <th>Reason</th>
+    <th>Consultation</th>
+    </tr>
+    </thead>
+    <tbody>
+    ${state.appointments.map(a=>{
+        let d=state.practitioners.find(x=>Number(x.practitionerId)===Number(a.practitionerId));
+        return `<tr>
+        <td>${esc(d?.name||"Doctor")}</td>
+        <td>${esc(formatDate(a.appointmentTime))}</td>
+        <td><span class="badge">${esc(a.appointmentStatus)}</span></td>
+        <td>${esc(a.reason||"Not provided")}</td>
+        <td>${a.appointmentStatus==="ACCEPTED"?
+        `<button class="btn primary" onclick="joinConsultation(${Number(a.appointmentId)})">Join Video Consultation</button>`:"—"}</td>
+        </tr>`;
+    }).join("")}
+    </tbody>
+    </table>
+    </div>
+    </section>`;
+}
+function renderPrescriptions(c){c.innerHTML=`<section class="panel"><div class="section-title"><div><h2>Digital prescriptions</h2><p>Prescriptions linked to your appointments.</p></div></div>${state.prescriptions.length?state.prescriptions.map(prescriptionCard).join(""):`<div class="empty"><strong>No prescriptions available</strong>Once a prescription is issued for one of your appointments, it will appear here.</div>`}</section>`;}
+
+function prescriptionCard(p){return `<div class="prescription"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Prescription #${esc(p.prescriptionId)}</h3><span class="badge">${esc(p.issuedDate||"Date not set")}</span></div><p><strong>Medication:</strong> ${esc(p.medicationDetails||"Not specified")}</p><p><strong>Instructions:</strong> ${esc(p.instructions||"No additional instructions")}</p><p style="font-size:12px">Appointment #${esc(p.appointmentId)}</p></div>`;}
+
+async function loadDoctors(){if(!state.token){showLogin();return;}state.tab="doctors";setNav();app.innerHTML=`<div class="empty">Loading practitioners…</div>`;try{state.practitioners=await api("/practitioners")||[];renderDashboard();}catch(err){app.innerHTML=`<div class="panel empty"><strong>Could not load practitioners</strong>${esc(err.message)}<p><button class="btn primary" onclick="loadDoctors()">Try again</button></p></div>`;}}
+
+function renderDoctors(c){c.innerHTML=`<section class="panel"><div class="section-title"><div><h2>Find a practitioner</h2><p>Choose a practitioner and request an appointment.</p></div><input class="field search" id="doctorSearch" placeholder="Search name or specialty…" oninput="filterDoctors()"></div><div id="doctorGrid" class="doctor-grid"></div></section>`;filterDoctors();}
+
+function filterDoctors(){const q=(document.getElementById("doctorSearch")?.value||"").toLowerCase();const list=state.practitioners.filter(d=>(d.name+" "+d.specialization+" "+d.availabilityStatus).toLowerCase().includes(q));const g=document.getElementById("doctorGrid");if(!g)return;g.innerHTML=list.length?list.map(d=>`<article class="doctor-card"><div class="doctor-row"><div class="doctor-avatar">👨‍⚕️</div><div><h3>${esc(d.name||"Practitioner")}</h3><p>${esc(d.specialization||"General practice")}</p></div></div><span class="status">${esc(d.availabilityStatus||"Status not listed")}</span><div class="fee">₹${esc(Number(d.consultationFee||0).toLocaleString("en-IN"))}<span style="font-size:12px;color:var(--muted);font-weight:600"> / consultation</span></div><button class="btn primary" onclick="openBooking(${Number(d.practitionerId)})">Book appointment</button></article>`).join(""):`<div class="empty" style="grid-column:1/-1"><strong>No practitioners match</strong>Try a different search.</div>`;}
+
+function openBooking(id){const d=state.practitioners.find(x=>Number(x.practitionerId)===Number(id));if(!d)return;const min=new Date(Date.now()+60*60*1000);min.setMinutes(Math.ceil(min.getMinutes()/15)*15,0,0);const local=new Date(min.getTime()-min.getTimezoneOffset()*60000).toISOString().slice(0,16);const c=document.getElementById("dashcontent");c.innerHTML=`<section class="panel" style="max-width:680px;margin:auto"><button class="btn ghost" onclick="loadDoctors()">← Back to practitioners</button><div class="section-title"><div><h2>Book consultation</h2><p>Request an appointment with ${esc(d.name)}.</p></div></div><div id="bookmsg" class="message"></div><form onsubmit="bookAppointment(event,${Number(id)})"><div class="field"><label>Practitioner</label><input value="${esc(d.name)} — ${esc(d.specialization||"")}" disabled></div><div class="field"><label>Appointment date & time</label><input type="datetime-local" name="appointmentTime" min="${local}" required></div><div class="field"><label>Reason for consultation (optional)</label><textarea name="reason" maxlength="1000" placeholder="Brief reason for consultation"></textarea><small style="color:var(--muted)">Briefly describe the reason for your consultation.</small></div><div class="form-actions"><button class="btn primary" type="submit">Confirm booking</button></div></form></section>`;}
+
+async function bookAppointment(e,doctorId){e.preventDefault();if(!state.patient){toast("Patient profile not found. Please sign in again.");return;}const time=new FormData(e.target).get("appointmentTime");const body={patientId:Number(state.patient.patientId),practitionerId:Number(doctorId),appointmentTime:time.length===16?time+":00":time,appointmentStatus:"BOOKED",reason:document.querySelector('textarea[name="reason"]').value};const m=document.getElementById("bookmsg");hideMessage(m);try{await api("/appointments",{method:"POST",body:JSON.stringify(body)});message(m,"Appointment booked successfully!","success");await loadDashboardData();setTimeout(()=>{state.tab="appointments";renderDashboard();toast("Appointment booked.");},700);}catch(err){message(m,err.message);}}
+
+function formatDate(v){if(!v)return"Date not set";const d=new Date(v);return isNaN(d)?v:d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});}
+
+async function boot(){setNav();if(state.token){try{await loadDashboardData();renderDashboard();return;}catch(e){state.token="";localStorage.removeItem("hc_token");localStorage.removeItem("hc_email");}}showHome();}
+
+function showDoctorLogin(){
+ if(state.token){toast("Please sign out of your patient account first.");return;}
+ if(doctorSession){showDoctorDashboard();return;}
+ setNav();
+ authShell("Welcome, Doctor.","Manage your consultations and patient care.",`<h2>Doctor Login</h2><p>Sign in using your practitioner account.</p><div id="authmsg" class="message"></div><form onsubmit="doctorLogin(event)"><div class="field"><label>Email address</label><input name="email" type="email" autocomplete="email" required placeholder="Doctor email"></div><div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></div><div class="form-actions"><button class="btn primary" type="submit">Doctor Login</button><button class="btn ghost" type="button" onclick="showLogin()">Patient Login</button></div></form>`);
+}
+async function doctorLogin(e){
+ e.preventDefault();
+ const m=document.getElementById("authmsg"), button=e.target.querySelector('button[type="submit"]');
+ hideMessage(m);button.disabled=true;
+ try{
+  const body=Object.fromEntries(new FormData(e.target).entries());
+  const data=await api("/doctor-auth/login",{method:"POST",body:JSON.stringify(body)});
+  if(!data?.token || data.role!=="DOCTOR" || data.practitionerId==null)throw new Error("Invalid doctor login response.");
+  doctorSession=data;
+  showDoctorDashboard();
+ }catch(err){message(m,err.message);}finally{button.disabled=false;}
+}
+async function showDoctorDashboard(){
+ if(!doctorSession){showDoctorLogin();return;}
+ const session=doctorSession;
+ setNav();
+ app.innerHTML=`<div class="dashboard-head"><div><span class="eyebrow">DOCTOR DASHBOARD</span><h1>Welcome, ${esc(session.name)}</h1><p>Manage your patient consultations.</p></div><button class="btn light" onclick="showDoctorDashboard()">Refresh appointments</button></div><div id="doctorcontent" class="panel">Loading assigned appointments…</div>`;
+ const c=document.getElementById("doctorcontent");
+ try{
+  const records=await api("/appointments/doctor/my",{headers:{Authorization:"Bearer "+session.token}});
+  if(doctorSession!==session || !c.isConnected)return;
+  if(!Array.isArray(records))throw new Error("Unexpected appointment response.");
+  await Promise.all(records.map(async a => {
+    try {
+        const patient = await api(
+            "/patients/doctor/appointment/" + a.appointmentId,
+            {headers: {Authorization: "Bearer " + session.token}}
+        );
+        a.patientName = patient.name;
+    } catch(e) {
+        a.patientName = "Patient #" + a.patientId;
+    }
+}));
+if(doctorSession !== session || !c.isConnected) return;
+  c.innerHTML=`<div class="stats"><div class="stat"><div class="num">${records.length}</div><div class="label">Assigned appointments</div></div><div class="stat"><div class="num">${esc(session.practitionerId)}</div><div class="label">Practitioner ID</div></div><div class="stat"><div class="num">Active</div><div class="label">Login status</div></div></div><h2>My appointments</h2>${records.length?`<div class="table-wrap"><table><thead><tr><th>Appointment ID</th><th>Patient Name</th><th>Date & time</th><th>Reason for consultation</th><th>Status</th><th>Actions</th></tr></thead><tbody>${records.map(a=>`<tr><td>${esc(a.appointmentId)}</td><td>${esc(a.patientName || a.patientId)}</td><td>${esc(formatDate(a.appointmentTime))}</td><td>${esc(a.reason||"Not provided")}</td>
+<td><span class="badge">${esc(a.appointmentStatus||"Requested")}</span></td><td>${doctorActions(a)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No assigned appointments yet.</div>`}`;
+ }catch(err){if(doctorSession===session && c.isConnected)c.innerHTML=`<div class="empty"><strong>Could not load appointments</strong>${esc(err.message)}<p><button class="btn primary" onclick="showDoctorDashboard()">Try again</button></p></div>`;}
+}
+function doctorActions(a){
+ const id=Number(a.appointmentId), status=String(a.appointmentStatus||"BOOKED").toUpperCase();
+ if(!Number.isSafeInteger(id)||id<1)return "";
+ const action=(label,value,style="light")=>`<button class="btn ${style}" onclick="changeDoctorStatus(this,${id},'${value}')">${label}</button>`;
+ const rx=`<button class="btn primary" onclick="openPrescription(${id})">Issue prescription</button>`;
+ if(status==="REJECTED")return "Rejected";
+ if(status==="COMPLETED")return rx;
+if(status==="ACCEPTED")return `<button class="btn primary" onclick="joinConsultation(${id})">Start Video Consultation</button>`+" "+action("Complete","COMPLETED")+" "+rx; return action("Accept","ACCEPTED")+" "+action("Reject","REJECTED","danger");
+}
+async function changeDoctorStatus(button,id,status){
+ const session=doctorSession;if(!session)return;
+ button.disabled=true;
+ try{
+  await api(`/appointments/doctor/${id}/status`,{method:"PUT",headers:{Authorization:"Bearer "+session.token},body:JSON.stringify({status})});
+  if(doctorSession===session){toast("Appointment status updated.");showDoctorDashboard();}
+ }catch(err){if(doctorSession===session)toast(err.message);}finally{button.disabled=false;}
+}
+function openPrescription(id){
+ if(!doctorSession)return;
+ const c=document.getElementById("doctorcontent");if(!c)return;
+ c.innerHTML=`<button class="btn ghost" onclick="showDoctorDashboard()">← Back to appointments</button><h2>Issue prescription</h2><p>Appointment #${esc(id)}</p><div id="rxmsg" class="message"></div><form onsubmit="issuePrescription(event,${id})"><div class="field"><label>Medication details</label><textarea name="medicationDetails" maxlength="3000" required></textarea></div><div class="field"><label>Instructions</label><textarea name="instructions" maxlength="3000"></textarea></div><button class="btn primary" type="submit">Issue prescription</button></form>`;
+}
+async function issuePrescription(e,id){
+ e.preventDefault();const session=doctorSession;if(!session)return;
+ const button=e.target.querySelector('button[type="submit"]'),m=document.getElementById("rxmsg"),f=new FormData(e.target);
+ const body={appointmentId:id,medicationDetails:String(f.get("medicationDetails")).trim(),instructions:String(f.get("instructions")).trim()};
+ if(!body.medicationDetails){message(m,"Enter medication details.");return;}
+ button.disabled=true;hideMessage(m);
+ try{
+  await api("/prescriptions/doctor/create",{method:"POST",headers:{Authorization:"Bearer "+session.token},body:JSON.stringify(body)});
+  if(doctorSession===session){toast("Prescription issued successfully.");showDoctorDashboard();}
+ }catch(err){if(doctorSession===session&&m.isConnected)message(m,err.message);}finally{button.disabled=false;}
+}
+function joinConsultation(id) {
+    const room = "HealthConnect-Demo-Appointment-" + id;
+    window.open("https://meet.jit.si/" + room, "_blank");
+}
+function doctorLogout(){doctorSession=null;showHome();toast("Doctor signed out successfully.");}
+
+boot();
+
+</script>
+
+</body>
+
+</html>
